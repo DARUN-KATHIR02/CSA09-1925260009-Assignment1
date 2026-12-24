@@ -1,0 +1,61 @@
+@startuml
+abstract class Patient {
+  - patientId: String
+  - name: String
+  - age: int
+  - subsidyEligible: boolean
+  + getCategory(): String
+  + calculatePriority(): int
+}
+interface QueueEligible {
+  + calculatePriority(): int
+}
+interface Notifiable {
+  + sendNotification(message: String): void
+}
+class WalkInPatient
+class AppointmentPatient {
+  - appointmentReference: String
+}
+class EmergencyPatient {
+  - emergencyNote: String
+}
+class Doctor {
+  - doctorId: String
+  - name: String
+  - specialization: String
+  - consultationFee: BigDecimal
+}
+class Appointment {
+  - appointmentId: String
+  - date: LocalDate
+  - time: LocalTime
+  - mode: Mode
+  - tokenNumber: int
+}
+class Bill {
+  - billId: String
+  - grossAmount: BigDecimal
+  - discount: BigDecimal
+  - amountDue: BigDecimal
+  - paid: boolean
+}
+class HealthCentreService
+interface FeePolicy
+class StandardFeePolicy
+class SubsidisedFeePolicy
+Patient ..|> QueueEligible
+Patient ..|> Notifiable
+Patient <|-- WalkInPatient
+Patient <|-- AppointmentPatient
+Patient <|-- EmergencyPatient
+Patient "1" -- "0..*" Appointment
+Doctor "1" -- "0..*" Appointment
+Patient "1" -- "0..*" Bill
+HealthCentreService ..> Patient
+HealthCentreService ..> Doctor
+HealthCentreService ..> Appointment
+HealthCentreService ..> Bill
+FeePolicy <|.. StandardFeePolicy
+FeePolicy <|.. SubsidisedFeePolicy
+@enduml
